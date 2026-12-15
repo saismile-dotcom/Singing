@@ -92,6 +92,7 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
         <span><i style="background:#60a5fa"></i>Mandra (low)</span>
         <span><i style="background:#f472b6"></i>Taar (high)</span>
       </div>
+      <div style="height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:12px"><div id="lvl" style="height:100%;width:0;background:#34d399;transition:width .1s"></div></div>
       <div class="status" id="status">Press &ldquo;Start listening&rdquo; and allow the microphone.</div>
     </section>
 
@@ -125,7 +126,7 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
   const $ = id => document.getElementById(id);
   const saSel = $('sa'), noteName = $('noteName'), noteSub = $('noteSub');
   const needle = $('needle'), hzEl = $('hz'), centsEl = $('cents'), octEl = $('oct');
-  const statusEl = $('status'), logEl = $('log'), emptyEl = $('empty');
+  const lvlEl = $('lvl'), statusEl = $('status'), logEl = $('log'), emptyEl = $('empty');
   const micBtn = $('mic'), playBtn = $('play'), clearBtn = $('clear');
   const cv = $('graph'), g = cv.getContext('2d');
 
@@ -192,7 +193,7 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
     let rms = 0;
     for (let i = 0; i < n; i++) rms += input[i] * input[i];
     rms = Math.sqrt(rms / n);
-    if (rms < 0.008) return { f: -1, rms };
+    if (rms < 0.003) return { f: -1, rms };
     let r1 = 0, r2 = n - 1;
     const thr = 0.2;
     for (let i = 0; i < n / 2; i++) if (Math.abs(input[i]) < thr) { r1 = i; break; }
@@ -271,7 +272,7 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
     noteSub.textContent = 'Stopped';
     drawGraph(performance.now() / 1000);
   }
-  micBtn.addEventListener('click', () => running ? stopMic() : startMic());
+  micBtn.addEventListener('click', () => { audio(); running ? stopMic() : startMic(); });
   document.addEventListener('keydown', e => {
     if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); running ? stopMic() : startMic(); }
   });
@@ -286,7 +287,9 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
     if (!running) return;
     const now = performance.now() / 1000;
     analyser.getFloatTimeDomainData(buf);
-    const { f } = autoCorrelate(buf, ac.sampleRate);
+    const { f, rms } = autoCorrelate(buf, ac.sampleRate);
+    lvlEl.style.width = Math.min(100, rms * 600) + '%';
+    if (ac.state !== 'running') { ac.resume(); statusEl.textContent = 'Audio paused by the browser. Tap Start listening again if the graph stays flat.'; }
     const s = f > 0 ? 12 * Math.log2(f / saHz()) : null;
     hist.push({ t: now, s });
     while (hist.length && hist[0].t < now - HIST_SEC) hist.shift();
