@@ -131,7 +131,7 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
   const cv = $('graph'), g = cv.getContext('2d');
 
   let ac = null, stream = null, src = null, analyser = null, buf = null;
-  let running = false, sessionStart = 0, hist = [], curSeg = null;
+  let running = false, sessionStart = 0, hist = [], curSeg = null, recent = [];
 
   // ---- Sa selector (C3 to C5 range) ----
   for (let k = -12; k <= 12; k++) {
@@ -144,7 +144,7 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
     saSel.appendChild(o);
   }
   const saHz = () => 440 * Math.pow(2, (60 + Number(saSel.value) - 69) / 12);
-  saSel.addEventListener('change', () => { hist = []; curSeg = null; });
+  saSel.addEventListener('change', () => { hist = []; curSeg = null; recent = []; });
 
   // ---- Audio context and tones ----
   function audio() {
@@ -193,7 +193,7 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
     let rms = 0;
     for (let i = 0; i < n; i++) rms += input[i] * input[i];
     rms = Math.sqrt(rms / n);
-    if (rms < 0.003) return { f: -1, rms };
+    if (rms < 0.004) return { f: -1, rms };
     let r1 = 0, r2 = n - 1;
     const thr = 0.2;
     for (let i = 0; i < n / 2; i++) if (Math.abs(input[i]) < thr) { r1 = i; break; }
@@ -216,7 +216,8 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
     const a = (x1 + x3 - 2 * x2) / 2, b = (x3 - x1) / 2;
     const T = a ? pos - b / (2 * a) : pos;
     const f = sr / T;
-    if (f < 70 || f > 1000) return { f: -1, rms };
+    const clarity = best / (c[0] || 1);
+    if (f < 70 || f > 1000 || clarity < 0.8) return { f: -1, rms };
     return { f, rms };
   }
 
@@ -247,7 +248,7 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
     buf = new Float32Array(analyser.fftSize);
     running = true;
     sessionStart = performance.now() / 1000;
-    hist = []; curSeg = null;
+    hist = []; curSeg = null; recent = [];
     emptyEl.style.display = 'none';
     micBtn.textContent = 'Stop listening';
     micBtn.classList.add('live');
@@ -287,10 +288,20 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
     if (!running) return;
     const now = performance.now() / 1000;
     analyser.getFloatTimeDomainData(buf);
-    const { f, rms } = autoCorrelate(buf, ac.sampleRate);
+    const fr = autoCorrelate(buf, ac.sampleRate);
+    const rms = fr.rms;
+    let s = null;
+    if (fr.f > 0) {
+      recent.push(12 * Math.log2(fr.f / saHz()));
+      if (recent.length > 5) recent.shift();
+      const sorted = recent.slice().sort((a, b) => a - b);
+      s = sorted[Math.floor(sorted.length / 2)];
+    } else {
+      recent = [];
+    }
+    const f = s === null ? -1 : saHz() * Math.pow(2, s / 12);
     lvlEl.style.width = Math.min(100, rms * 600) + '%';
     if (ac.state !== 'running') { ac.resume(); statusEl.textContent = 'Audio paused by the browser. Tap Start listening again if the graph stays flat.'; }
-    const s = f > 0 ? 12 * Math.log2(f / saHz()) : null;
     hist.push({ t: now, s });
     while (hist.length && hist[0].t < now - HIST_SEC) hist.shift();
     updateReadout(s, f);
@@ -401,6 +412,14 @@ canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(
       g.moveTo(xOf(a.t), yOf(a.s));
       g.lineTo(xOf(b.t), yOf(b.s));
       g.stroke();
+    }
+    for (const p of hist) {
+      if (p.s === null || p.s < VMIN || p.s > VMAX) continue;
+      const cents = Math.abs(p.s - Math.round(p.s)) * 100;
+      g.fillStyle = cents <= 20 ? '#34d399' : '#fbbf24';
+      g.beginPath();
+      g.arc(xOf(p.t), yOf(p.s), 3.5, 0, Math.PI * 2);
+      g.fill();
     }
     const last = hist[hist.length - 1];
     if (last && last.s !== null) {
