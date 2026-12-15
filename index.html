@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sargam Voice Studio</title>
+<style>
+:root{--bg:#0b0d14;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.09);--text:#eef1f8;--muted:#8b93a7;--green:#34d399;--amber:#fbbf24;--blue:#60a5fa;--pink:#f472b6;--violet:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:radial-gradient(1100px 600px at 8% -10%,#282259 0%,transparent 60%),radial-gradient(900px 520px at 105% 8%,#0d3d3a 0%,transparent 55%),var(--bg);padding:28px 18px 60px}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+h1{font-size:26px;letter-spacing:-.02em;margin:0;font-weight:650}
+h1 span{background:linear-gradient(90deg,#c4b5fd,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+@media(max-width:840px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35);transition:border-color .3s ease}
+.card:hover{border-color:rgba(255,255,255,.15)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-weight:600;font-size:14px;color:var(--text);background:rgba(255,255,255,.07);cursor:pointer;transition:all .25s ease}
+.btn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#7c3aed,#10b981);border:0;box-shadow:0 10px 30px rgba(124,58,237,.35)}
+.btn.live{background:linear-gradient(135deg,#dc2626,#f97316);border:0}
+select{appearance:none;background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+select option{background:#14172a}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:8px 0 14px}
+@media(max-width:520px){.readout{grid-template-columns:1fr}}
+.note{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1;min-width:170px;transition:color .3s}
+.note small{display:block;font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:8px}
+.meter{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.meter:before{content:"";position:absolute;left:40%;right:40%;top:0;bottom:0;background:rgba(52,211,153,.2)}
+.needle{position:absolute;top:0;bottom:0;width:4px;border-radius:4px;background:#fff;left:50%;transform:translateX(-50%);transition:left .12s linear,background .2s}
+.meter-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.chip b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:340px;display:block;border-radius:14px;background:rgba(0,0,0,.28)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+.sargam{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:14px}
+@media(max-width:640px){.sargam{grid-template-columns:repeat(4,1fr)}}
+.sargam button{padding:14px 0;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;font-weight:600;font-size:15px;transition:all .2s}
+.sargam button:hover{background:rgba(167,139,250,.22);transform:translateY(-2px)}
+.sargam button.on{background:rgba(52,211,153,.28);border-color:rgba(52,211,153,.55)}
+.sargam small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px}
+.log{height:440px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px;margin-top:12px}
+.entry{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line);animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.dot{width:10px;height:10px;border-radius:50%}
+.entry .n{font-weight:600}
+.entry .m{font-size:12px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.entry .d{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);font-size:14px;text-align:center;margin-top:60px}
+.foot{color:var(--muted);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sargam <span>Voice Studio</span></h1>
+      <div class="sub">Sing a sustained swara. The line draws your pitch live.</div>
+    </div>
+    <div class="row">
+      <select id="sa" aria-label="Sa pitch"></select>
+      <button class="btn" id="play">&#9654; Play sargam</button>
+      <button class="btn primary" id="mic">Start listening</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="readout">
+        <div class="note" id="noteName">&mdash;<small id="noteSub">Waiting for your voice</small></div>
+        <div>
+          <div class="meter"><div class="needle" id="needle"></div></div>
+          <div class="meter-labels"><span>flat</span><span>in tune</span><span>sharp</span></div>
+          <div class="stats">
+            <span class="chip">Pitch <b id="hz">&ndash;</b></span>
+            <span class="chip">Cents <b id="cents">&ndash;</b></span>
+            <span class="chip">Octave <b id="oct">&ndash;</b></span>
+          </div>
+        </div>
+      </div>
+      <canvas id="graph" width="1200" height="680" aria-label="Live pitch graph"></canvas>
+      <div class="legend">
+        <span><i style="background:#34d399"></i>In tune</span>
+        <span><i style="background:#fbbf24"></i>Drifting</span>
+        <span><i style="background:#60a5fa"></i>Mandra (low)</span>
+        <span><i style="background:#f472b6"></i>Taar (high)</span>
+      </div>
+      <div class="status" id="status">Press &ldquo;Start listening&rdquo; and allow the microphone.</div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between">
+        <b>Live transcript</b>
+        <button class="btn" id="clear">Clear</button>
+      </div>
+      <div class="log" id="log"><div class="empty" id="empty">Your notes appear here as you sing.</div></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:18px">
+    <b>Practice sargam</b>
+    <div class="sargam" id="pad"></div>
+  </section>
+
+  <div class="foot">Tip: press Space to start or stop listening. Use headphones so the tones are not picked up by the microphone.</div>
+</div>
+
+<script>
+(() => {
+  const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  // index = semitones above Sa, using komal (lowercase) and shuddha (capital) forms
+  const SWARA = ['Sa','re','Re','ga','Ga','Ma','ma','Pa','dha','Dha','ni','Ni'];
+  const PAD = [[0,'Sa'],[2,'Re'],[4,'Ga'],[5,'Ma'],[7,'Pa'],[9,'Dha'],[11,'Ni'],[12,"Sa'"]];
+  const HIST_SEC = 8;
+  const VMIN = -6, VMAX = 18;          // graph range in semitones relative to Sa
+  const MIN_NOTE_SEC = 0.2;
+
+  const $ = id => document.getElementById(id);
+  const saSel = $('sa'), noteName = $('noteName'), noteSub = $('noteSub');
+  const needle = $('needle'), hzEl = $('hz'), centsEl = $('cents'), octEl = $('oct');
+  const statusEl = $('status'), logEl = $('log'), emptyEl = $('empty');
+  const micBtn = $('mic'), playBtn = $('play'), clearBtn = $('clear');
+  const cv = $('graph'), g = cv.getContext('2d');
+
+  let ac = null, stream = null, src = null, analyser = null, buf = null;
+  let running = false, sessionStart = 0, hist = [], curSeg = null;
+
+  // ---- Sa selector (C3 to C5 range) ----
+  for (let k = -12; k <= 12; k++) {
+    const midi = 60 + k;
+    const o = document.createElement('option');
+    const name = NAMES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+    o.value = k;
+    o.textContent = 'Sa = ' + name + ' (' + (440 * Math.pow(2, (midi - 69) / 12)).toFixed(1) + ' Hz)';
+    if (k === 0) o.selected = true;
+    saSel.appendChild(o);
+  }
+  const saHz = () => 440 * Math.pow(2, (60 + Number(saSel.value) - 69) / 12);
+  saSel.addEventListener('change', () => { hist = []; curSeg = null; });
+
+  // ---- Audio context and tones ----
+  function audio() {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function tone(freq, start, dur) {
+    const c = audio();
+    const o = c.createOscillator(), gn = c.createGain();
+    o.type = 'triangle';
+    o.frequency.value = freq;
+    gn.gain.setValueAtTime(0.0001, start);
+    gn.gain.exponentialRampToValueAtTime(0.25, start + 0.03);
+    gn.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(gn).connect(c.destination);
+    o.start(start);
+    o.stop(start + dur + 0.05);
+  }
+  const padButtons = [];
+  PAD.forEach(([semis, label], i) => {
+    const b = document.createElement('button');
+    b.innerHTML = label + '<small>' + NAMES[(semis) % 12] + '</small>';
+    b.addEventListener('click', () => {
+      tone(saHz() * Math.pow(2, semis / 12), audio().currentTime, 0.7);
+      flash(i);
+    });
+    $('pad').appendChild(b);
+    padButtons.push(b);
+  });
+  function flash(i) {
+    padButtons[i].classList.add('on');
+    setTimeout(() => padButtons[i].classList.remove('on'), 350);
+  }
+  playBtn.addEventListener('click', () => {
+    const t0 = audio().currentTime + 0.05;
+    PAD.forEach(([semis], i) => {
+      tone(saHz() * Math.pow(2, semis / 12), t0 + i * 0.55, 0.5);
+      setTimeout(() => flash(i), (t0 - audio().currentTime + i * 0.55) * 1000);
+    });
+  });
+
+  // ---- Pitch detection (autocorrelation) ----
+  function autoCorrelate(input, sr) {
+    const n = input.length;
+    let rms = 0;
+    for (let i = 0; i < n; i++) rms += input[i] * input[i];
+    rms = Math.sqrt(rms / n);
+    if (rms < 0.008) return { f: -1, rms };
+    let r1 = 0, r2 = n - 1;
+    const thr = 0.2;
+    for (let i = 0; i < n / 2; i++) if (Math.abs(input[i]) < thr) { r1 = i; break; }
+    for (let i = 1; i < n / 2; i++) if (Math.abs(input[n - i]) < thr) { r2 = n - i; break; }
+    const x = input.subarray(r1, r2);
+    const m = x.length;
+    const maxLag = Math.min(m - 2, Math.floor(sr / 70));
+    const c = new Float32Array(maxLag + 2);
+    for (let lag = 0; lag <= maxLag + 1; lag++) {
+      let s = 0;
+      for (let j = 0; j + lag < m; j++) s += x[j] * x[j + lag];
+      c[lag] = s;
+    }
+    let d = 0;
+    while (d < maxLag && c[d] > c[d + 1]) d++;
+    let best = -Infinity, pos = -1;
+    for (let i = d; i <= maxLag; i++) if (c[i] > best) { best = c[i]; pos = i; }
+    if (pos <= 0 || pos >= maxLag) return { f: -1, rms };
+    const x1 = c[pos - 1], x2 = c[pos], x3 = c[pos + 1];
+    const a = (x1 + x3 - 2 * x2) / 2, b = (x3 - x1) / 2;
+    const T = a ? pos - b / (2 * a) : pos;
+    const f = sr / T;
+    if (f < 70 || f > 1000) return { f: -1, rms };
+    return { f, rms };
+  }
+
+  // ---- Mic control ----
+  async function startMic() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showError('This page cannot reach the microphone here. Open the downloaded file directly in Chrome or Safari, not in a preview.');
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      });
+    } catch (e) {
+      const why = e && e.name === 'NotAllowedError'
+        ? 'Microphone permission was refused. Click the lock icon in the address bar, allow Microphone, and reload the page.'
+        : e && e.name === 'NotFoundError'
+          ? 'No microphone was found on this device.'
+          : 'Could not start the microphone (' + (e && e.name ? e.name : 'unknown error') + ').';
+      showError(why);
+      return;
+    }
+    const c = audio();
+    src = c.createMediaStreamSource(stream);
+    analyser = c.createAnalyser();
+    analyser.fftSize = 2048;
+    src.connect(analyser);
+    buf = new Float32Array(analyser.fftSize);
+    running = true;
+    sessionStart = performance.now() / 1000;
+    hist = []; curSeg = null;
+    emptyEl.style.display = 'none';
+    micBtn.textContent = 'Stop listening';
+    micBtn.classList.add('live');
+    statusEl.textContent = 'Listening. Hold one swara steadily and watch the line.';
+    loop();
+  }
+  function showError(msg) {
+    statusEl.style.color = '#fbbf24';
+    statusEl.style.fontWeight = '600';
+    statusEl.textContent = msg;
+  }
+  function stopMic() {
+    running = false;
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    if (src) src.disconnect();
+    stream = null; src = null; analyser = null;
+    closeSeg(performance.now() / 1000);
+    micBtn.textContent = 'Start listening';
+    micBtn.classList.remove('live');
+    statusEl.textContent = 'Stopped. Start again any time.';
+    noteName.firstChild.textContent = '—';
+    noteSub.textContent = 'Stopped';
+    drawGraph(performance.now() / 1000);
+  }
+  micBtn.addEventListener('click', () => running ? stopMic() : startMic());
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); running ? stopMic() : startMic(); }
+  });
+  clearBtn.addEventListener('click', () => {
+    logEl.innerHTML = '';
+    logEl.appendChild(emptyEl);
+    emptyEl.style.display = running ? 'none' : '';
+  });
+
+  // ---- Main loop ----
+  function loop() {
+    if (!running) return;
+    const now = performance.now() / 1000;
+    analyser.getFloatTimeDomainData(buf);
+    const { f } = autoCorrelate(buf, ac.sampleRate);
+    const s = f > 0 ? 12 * Math.log2(f / saHz()) : null;
+    hist.push({ t: now, s });
+    while (hist.length && hist[0].t < now - HIST_SEC) hist.shift();
+    updateReadout(s, f);
+    updateSegments(now, s);
+    drawGraph(now);
+    requestAnimationFrame(loop);
+  }
+
+  const SWARA_NAME = i => SWARA[((i % 12) + 12) % 12];
+  function octaveLabel(n) { return n < 0 ? 'Mandra' : n >= 12 ? 'Taar' : 'Madhya'; }
+  function octaveColor(n) { return n < 0 ? '#60a5fa' : n >= 12 ? '#f472b6' : '#34d399'; }
+
+  function updateReadout(s, f) {
+    if (s === null) {
+      noteName.firstChild.textContent = '…';
+      noteSub.textContent = 'Waiting for your voice';
+      hzEl.textContent = '–'; centsEl.textContent = '–'; octEl.textContent = '–';
+      return;
+    }
+    const n = Math.round(s);
+    const cents = Math.round((s - n) * 100);
+    const clamped = Math.max(-50, Math.min(50, cents));
+    const color = Math.abs(cents) <= 20 ? '#34d399' : '#fbbf24';
+    noteName.firstChild.textContent = SWARA_NAME(n);
+    noteName.style.color = color;
+    const western = NAMES[((60 + Number(saSel.value) + n) % 12 + 12) % 12];
+    noteSub.textContent = western + ' · ' + octaveLabel(n);
+    needle.style.left = (50 + clamped) + '%';
+    needle.style.background = color;
+    hzEl.textContent = f.toFixed(1) + ' Hz';
+    centsEl.textContent = (cents > 0 ? '+' : '') + cents;
+    octEl.textContent = octaveLabel(n);
+  }
+
+  // ---- Transcript segments ----
+  function updateSegments(now, s) {
+    if (s !== null) {
+      const n = Math.round(s);
+      const c = (s - n) * 100;
+      if (curSeg && curSeg.n !== n) closeSeg(now);
+      if (!curSeg) curSeg = { n, start: now, last: now, sum: 0, cnt: 0 };
+      curSeg.last = now;
+      curSeg.sum += c;
+      curSeg.cnt++;
+    } else if (curSeg && now - curSeg.last > 0.25) {
+      closeSeg(now);
+    }
+  }
+  function closeSeg(now) {
+    if (!curSeg) return;
+    const dur = curSeg.last - curSeg.start;
+    if (dur >= MIN_NOTE_SEC) addEntry(curSeg, dur);
+    curSeg = null;
+  }
+  function addEntry(seg, dur) {
+    if (emptyEl.parentNode === logEl) emptyEl.remove();
+    const avg = Math.round(seg.sum / seg.cnt);
+    const t = seg.start - sessionStart;
+    const mm = Math.floor(t / 60), ss = Math.floor(t % 60).toString().padStart(2, '0');
+    const western = NAMES[((60 + Number(saSel.value) + seg.n) % 12 + 12) % 12];
+    const div = document.createElement('div');
+    div.className = 'entry';
+    div.innerHTML =
+      '<span class="dot" style="background:' + octaveColor(seg.n) + '"></span>' +
+      '<div><div class="n">' + SWARA_NAME(seg.n) + ' <span style="color:var(--muted);font-weight:400">' + western + ' · ' + octaveLabel(seg.n) + '</span></div>' +
+      '<div class="m">' + mm + ':' + ss + ' · avg ' + (avg > 0 ? '+' : '') + avg + ' cents</div></div>' +
+      '<div class="d">' + dur.toFixed(1) + 's</div>';
+    logEl.insertBefore(div, logEl.firstChild);
+    while (logEl.children.length > 200) logEl.removeChild(logEl.lastChild);
+  }
+
+  // ---- Graph ----
+  function drawGraph(now) {
+    const W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    const yOf = v => H - (v - VMIN) / (VMAX - VMIN) * H;
+    const xOf = t => (t - (now - HIST_SEC)) / HIST_SEC * W;
+
+    g.font = '22px system-ui, sans-serif';
+    g.textBaseline = 'middle';
+    for (let n = VMIN; n <= VMAX; n++) {
+      const y = yOf(n);
+      const isSa = ((n % 12) + 12) % 12 === 0;
+      g.strokeStyle = isSa ? 'rgba(196,181,253,.45)' : 'rgba(255,255,255,.07)';
+      g.lineWidth = isSa ? 2 : 1;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+      g.fillStyle = isSa ? '#c4b5fd' : 'rgba(238,241,248,.55)';
+      g.fillText(SWARA_NAME(n), 14, y - 12);
+    }
+    // octave boundary markers
+    g.strokeStyle = 'rgba(255,255,255,.12)';
+    g.setLineDash([6, 6]);
+    [0, 12].forEach(v => {
+      g.beginPath(); g.moveTo(0, yOf(v) - 0); g.lineTo(W, yOf(v)); g.stroke();
+    });
+    g.setLineDash([]);
+
+    // pitch line, colored by tuning
+    g.lineWidth = 4;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    for (let i = 1; i < hist.length; i++) {
+      const a = hist[i - 1], b = hist[i];
+      if (a.s === null || b.s === null) continue;
+      const cents = Math.abs(b.s - Math.round(b.s)) * 100;
+      g.strokeStyle = cents <= 20 ? '#34d399' : '#fbbf24';
+      g.beginPath();
+      g.moveTo(xOf(a.t), yOf(a.s));
+      g.lineTo(xOf(b.t), yOf(b.s));
+      g.stroke();
+    }
+    const last = hist[hist.length - 1];
+    if (last && last.s !== null) {
+      g.shadowColor = 'rgba(255,255,255,.8)';
+      g.shadowBlur = 14;
+      g.fillStyle = '#ffffff';
+      g.beginPath();
+      g.arc(xOf(last.t), yOf(last.s), 7, 0, Math.PI * 2);
+      g.fill();
+      g.shadowBlur = 0;
+    }
+  }
+  drawGraph(performance.now() / 1000);
+})();
+</script>
+</body>
+</html>
