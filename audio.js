@@ -6,7 +6,7 @@
      2. Pitch detection  (which note is being sung)
      3. Microphone       (pitch + loudness in decibels)
      4. Tanpura          (the drone, built from scratch, no sound files)
-     5. Guide voice and tala beats
+     5. Guide notes, singing voice and tala beats
      6. Recording, and saving recordings on this device
    The rest of the app uses it through the one object: Sound
    ===================================================================== */
@@ -204,6 +204,75 @@ const Sound = (() => {
     g.gain.setValueAtTime([.12, .24, .38][kind], t); g.gain.exponentialRampToValueAtTime(.001, t + .09);
     o.connect(g); g.connect(out); o.start(t); track(o, t + .1);
   }
+  /* --- The singing voice ---
+     voice-f.mp3 and voice-m.mp3 hold one short recording of each swara name
+     (made with the open-source Kokoro voice model, Apache 2.0 licence).
+     A recording has only one pitch, so to sing any note at any shruti we cut
+     the voice into its single pulses, about 1/110 second each, and place them
+     closer together or further apart. The pitch changes, the voice does not.
+     CUTS gives five times (in seconds) for each swara: start, voice begins,
+     vowel begins, steady part begins, steady part ends.                    */
+  const CUTS = {
+    f: { S: [0.05, 0.17, 0.18, 0.25, 0.86], R: [0.96, 0.97, 1.05, 1.72, 2.33], G: [2.43, 2.44, 2.47, 2.69, 3.3], M: [3.4, 3.41, 3.52, 3.56, 4.17], P: [4.27, 4.35, 4.365, 4.455, 5.065], D: [5.165, 5.175, 5.2, 5.37, 5.98], N: [6.08, 6.09, 6.2, 6.81, 7.42] },
+    m: { S: [0.05, 0.17, 0.185, 0.235, 0.845], R: [0.945, 0.955, 1.065, 1.225, 1.835], G: [1.935, 1.945, 2.055, 2.135, 2.745], M: [2.845, 2.855, 2.965, 3.055, 3.665], P: [3.765, 3.845, 3.865, 3.975, 4.585], D: [4.685, 4.695, 4.805, 4.875, 5.485], N: [5.585, 5.595, 5.705, 5.865, 6.475] }
+  };
+  function sungNote(src, rate, m, hz, dur, consonant) {
+    const T0 = rate / 110, T = rate / hz, [c0, v0, vs, A, B] = m.map(x => Math.round(x * rate));
+    const from = consonant ? c0 : vs, lead = consonant ? vs - c0 : 0, len = Math.ceil(lead + dur * rate), out = new Float32Array(len + 2);
+    /* unvoiced start (the "ss" of Sa, the puff of Pa) is copied as it is */
+    if (consonant) for (let i = 0; i < v0 - c0; i++) out[i] = src[c0 + i];
+    /* find the first pulse, then the voice is rebuilt pulse by pulse */
+    const H = Math.round(T0), win = new Float32Array(2 * H + 1); for (let i = 0; i <= 2 * H; i++) win[i] = .5 - .5 * Math.cos(Math.PI * i / H);
+    const mid = (A + B) >> 1; let p = mid, pk = 0; for (let i = mid; i < mid + H; i++) if (Math.abs(src[i]) > pk) { pk = Math.abs(src[i]); p = i; }
+    const gain = Math.sqrt(T / T0) * .95, span = Math.max(H * 2, B - A), begin = consonant ? v0 - c0 : 0;
+    let t = begin + T * .5, k = 0;
+    while (t < len) {
+      /* where in the recording are we? go through the start once, then back and forth in the steady part */
+      let q = from + t; if (q > A) { let z = (q - A) % (2 * span); q = A + (z > span ? 2 * span - z : z); }
+      const c = Math.round(p + Math.round((q - p) / T0) * T0), o = Math.round(t), a = Math.max(-H, -o), b = Math.min(H, len - 1 - o);
+      for (let i = a; i <= b; i++) out[o + i] += src[c + i] * win[i + H] * gain;
+      /* a real voice slides gently into the note and is never perfectly still */
+      const s = (t - begin) / rate, cents = -45 * Math.exp(-s / .035) + 3 * Math.sin(s * 9.1) + 2 * Math.sin(s * 23 + 1);
+      t += T / Math.pow(2, cents / 1200);
+    }
+    /* every note equally loud, high or low */
+    const m0 = Math.round(lead + (len - lead) * .35), m1 = Math.round(lead + (len - lead) * .8); let e = 0; for (let i = m0; i < m1; i++) e += out[i] * out[i];
+    const lv = Math.min(5, .11 / (Math.sqrt(e / Math.max(1, m1 - m0)) || 1)); for (let i = 0; i < len; i++) out[i] *= lv;
+    const f1 = Math.min(len, Math.round(.012 * rate)), f2 = Math.min(len >> 1, Math.round(.06 * rate));
+    for (let i = 0; i < f1; i++) out[i] *= i / f1; for (let i = 0; i < f2; i++) out[len - 1 - i] *= i / f2;
+    return { data: out, lead: lead / rate };
+  }
+  const voices = {}; let who = ''; const sungCache = new Map();
+  /* choose 'f', 'm' or 'i' (instrument); the file is fetched the first time */
+  function setVoice(k) {
+    if (k !== who) { who = k; sungCache.clear(); }
+    if (k === 'i' || voices[k]) return Promise.resolve(voices[k] && voices[k].ready);
+    const v = voices[k] = { data: null, rate: 0, shift: 0 };
+    v.ready = fetch('voice-' + k + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => {
+      let d = ctx; try { d = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 24000); } catch (e) {}   // half the detail = half the work
+      const p = d.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no);
+    })).then(buf => {
+      const x = buf.getChannelData(0); let i = 0; while (i < x.length && Math.abs(x[i]) < .5) i++;        // a click at 0.05 s shows where the file really starts
+      if (i > buf.sampleRate * .3) throw 0; v.shift = i / buf.sampleRate - .05; v.rate = buf.sampleRate; v.data = x;
+    }).catch(() => { delete voices[k]; });
+    return v.ready;
+  }
+  /* prepare one sung note; kept, because lessons repeat the same notes */
+  function sung(k, hz, dur, name) {
+    const v = voices[who]; if (!v || !v.data) return null;
+    const key = k + hz.toFixed(2) + '/' + dur.toFixed(3) + name; let n = sungCache.get(key);
+    if (!n) {
+      const m = CUTS[who][k].map(q => q + v.shift), o = sungNote(v.data, v.rate, m, hz, dur, name), b = ctx.createBuffer(1, o.data.length, v.rate); b.getChannelData(0).set(o.data);
+      n = { b, lead: o.lead }; if (sungCache.size > 150) sungCache.clear(); sungCache.set(key, n);
+    }
+    return n;
+  }
+  /* sing swara k. name = false sings only the vowel. Uses the instrument if no voice is ready */
+  function sing(k, hz, t, dur, vol, name) {
+    const n = sung(k, hz, dur, name); if (!n) return note(hz, t, dur, vol);
+    const s = ctx.createBufferSource(), g = ctx.createGain(), late = Math.max(0, now() + .005 - (t - n.lead)); s.buffer = n.b; g.gain.value = vol * 7; s.connect(g); g.connect(out);
+    if (late >= n.b.duration) return; s.start(t - n.lead + late, late); live.add(s); s.onended = () => live.delete(s);     // the vowel lands exactly on the beat
+  }
   function hush() { live.forEach(o => { try { o.stop(); } catch (e) {} }); live.clear(); }
 
   /* ---------- 6. RECORDING ---------- */
@@ -240,6 +309,6 @@ const Sound = (() => {
     async remove(id) { memory.delete(id); try { await ask('readwrite', s => s.delete(id)); } catch (e) {} }
   };
 
-  return { start, now, detect, midiHz, swaraHz, just, micOn, micOff, read, toDb, tanpura, note, beat, hush, canRecord, recStart, recStop, store,
+  return { start, now, detect, midiHz, swaraHz, just, micOn, micOff, read, toDb, tanpura, note, sing, sung, sungNote, CUTS, setVoice, beat, hush, canRecord, recStart, recStop, store,
     get micLive() { return !!mic; }, get droneOn() { return !!drone; }, get lag() { return ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0; } };
 })();

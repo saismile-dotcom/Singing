@@ -24,13 +24,13 @@ const W = {
   inTune: ['✓ in tune', '✓ శ్రుతిలో ఉంది'], low: ['↑ a little low', '↑ కొంచెం తక్కువ'], high: ['↓ a little high', '↓ కొంచెం ఎక్కువ'], quiet: ['Sing a swara', 'ఒక స్వరం పాడండి'], off: ['Microphone is off', 'మైక్ ఆఫ్‌లో ఉంది'],
   liveH: ['Sing and see your voice', 'పాడండి, మీ గొంతును చూడండి'], liveHint: ['Tap Start and sing any swara', 'మొదలు నొక్కి ఏదైనా స్వరం పాడండి'], start: ['Start', 'మొదలు'], stop: ['Stop', 'ఆపు'], record: ['● Record', '● రికార్డు'], stopRec: ['■ Save', '■ సేవ్'],
   tanpura: ['Tanpura', 'తంబూర'], talaBeat: ['Tala beat', 'తాళం'], pause: ['Pause graph', 'గ్రాఫ్ ఆపు'], clear: ['Clear', 'తుడిచివేయి'], zoom: ['Zoom', 'జూమ్'], raga: ['Raga', 'రాగం'], tala: ['Tala', 'తాళం'], noTala: ['No tala', 'తాళం లేదు'],
-  phones: ['Use headphones with the tanpura or guide on, so the microphone hears only you.', 'తంబూర లేదా గైడ్ ఉన్నప్పుడు హెడ్‌ఫోన్స్ వాడండి. అప్పుడు మైక్ మీ గొంతునే వింటుంది.'],
+  phones: ['Use headphones with the tanpura or "Sing along" on, so the microphone hears only you.', 'తంబూర లేదా "నాతో పాటు" ఉన్నప్పుడు హెడ్‌ఫోన్స్ వాడండి. అప్పుడు మైక్ మీ గొంతునే వింటుంది.'],
   loud: ['Loudness', 'ధ్వని స్థాయి'], peak: ['Peak', 'గరిష్ఠం'], avg: ['Average', 'సగటు'], graphLabel: ['Graph of your pitch over time', 'కాలంతో మీ శ్రుతి గ్రాఫ్'], laneLabel: ['Target swaras and your voice', 'లక్ష్య స్వరాలు, మీ గొంతు'],
   notation: ['Notation', 'స్వరలిపి'],
   tapSwara: ['Tap a swara to hear it', 'వినడానికి స్వరాన్ని నొక్కండి'], shruti: ['Shruti', 'శ్రుతి'],
   breathEye: ['Breath support', 'శ్వాస బలం'], bIn: ['Breathe in', 'గాలి తీసుకోండి'], bHold: ['Hold', 'ఆపండి'], bOut: ['Breathe out', 'గాలి వదలండి'], bHiss: ['Hiss "sss"', '"స్స్" అంటూ వదలండి'], bHum: ['Hum "mmm"', '"మ్మ్" అని హమ్ చేయండి'], ready: ['Ready', 'సిద్ధం'], wellDone: ['Well done', 'బాగా చేశారు'],
   posture: ['Posture check', 'కూర్చునే తీరు'], longH: ['Longest swara', 'అతి దీర్ఘ స్వరం'], longP: ['Hold one swara for as long as it stays comfortable.', 'సౌకర్యంగా ఉన్నంతసేపు ఒకే స్వరాన్ని నిలపండి.'], sec: ['s', 'సె'], best: ['Best', 'ఉత్తమం'], steady: ['steadiness', 'స్థిరత్వం'],
-  singThis: ['Sing', 'పాడండి'], youSing: ['You', 'మీరు'], listen: ['Listen', 'వినండి'], sing: ['Sing', 'పాడండి'], speed: ['Kalam (speed)', 'కాలం (వేగం)'], tempo: ['Tempo', 'లయ వేగం'], guide: ['Guide voice', 'గైడ్ స్వరం'], perMin: ['beats a minute', 'దెబ్బలు/నిమిషం'],
+  singThis: ['Sing', 'పాడండి'], youSing: ['You', 'మీరు'], listen: ['Listen', 'వినండి'], sing: ['Sing', 'పాడండి'], speed: ['Kalam (speed)', 'కాలం (వేగం)'], tempo: ['Tempo', 'లయ వేగం'], guide: ['Sing along with me', 'నాతో పాటు పాడు'], turn: ['Repeat after me', 'నా తర్వాత పాడండి'], hearT: ['Listen', 'వినండి'], yourT: ['Your turn', 'మీ వంతు'], gv: ['Reference voice', 'ఆధార స్వరం'], gvA: ['Automatic (matches my Sa)', 'ఆటోమేటిక్ (నా స ప్రకారం)'], gvF: ['Female voice', 'స్త్రీ స్వరం'], gvM: ['Male voice', 'పురుష స్వరం'], gvI: ['Instrument', 'వాద్యం'], perMin: ['beats a minute', 'దెబ్బలు/నిమిషం'],
   listenNow: ['Listen first', 'ముందు వినండి'], next: ['Next lesson', 'తర్వాతి పాఠం'], again: ['Try again', 'మళ్లీ ప్రయత్నించు'], save: ['Save recording', 'రికార్డింగ్ సేవ్'], saved: ['Saved on this device', 'ఈ పరికరంలో సేవ్ అయింది'],
   r3: ['Beautiful singing', 'అద్భుతంగా పాడారు'], r2: ['Very good', 'చాలా బాగుంది'], r1: ['Good, you passed', 'బాగుంది, ఉత్తీర్ణులయ్యారు'], r0: ['Keep going', 'సాధన కొనసాగించండి'], r0p: ['60% opens the next lesson. Try a slower tempo.', '60% వస్తే తర్వాతి పాఠం తెరుచుకుంటుంది. లయ వేగం తగ్గించి చూడండి.'],
   noVoice: ['I could not hear you well. Move closer to the microphone, or check that nothing else is using it.', 'మీ గొంతు సరిగా వినిపించలేదు. మైక్‌కు దగ్గరగా రండి, లేదా వేరే యాప్ మైక్ వాడుతోందేమో చూడండి.'],
@@ -49,7 +49,7 @@ const NAMES = { S: ['Sa', 'స'], R: ['Ri', 'రి'], G: ['Ga', 'గ'], M: ['Ma
 /* ---------- 2. SAVED PROGRESS ----------
    Kept in this browser. Saving waits a moment so it never slows singing. */
 const KEY = 'nadam.v1';
-const fresh = () => ({ lang: 'en', sa: 50, raga: 'maya', tala: 'adi', bpm: 60, level: 'beg', drone: 1, beat: 1, guide: 0, open: 0, prog: {}, days: {}, range: null, rlog: [], long: 0 });
+const fresh = () => ({ lang: 'en', sa: 50, raga: 'maya', tala: 'adi', bpm: 60, level: 'beg', drone: 1, beat: 1, guide: 0, turn: 1, gv: 'a', open: 0, prog: {}, days: {}, range: null, rlog: [], long: 0 });
 let S = fresh();
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') S = Object.assign(fresh(), o); } catch (e) {}
 if (!RAGAS[S.raga]) S.raga = 'maya'; if (S.tala && !TALAS[S.tala]) S.tala = 'adi'; if (!(S.sa >= 40 && S.sa <= 65)) S.sa = 50; if (!LEVELS.some(l => l.id === S.level)) S.level = 'beg';
@@ -97,6 +97,10 @@ const near = { sw: null, cents: 0 };
 function nearest(raga, y) { let b = null, d = 99; for (const s of swaras(raga)) { const e = Math.abs(y - s.y); if (e < d) { d = e; b = s; } } near.sw = b; near.cents = (y - b.y) * 100; return near; }
 const toY = hz => 12 * Math.log2(hz / saHz());
 const droneFirst = raga => 'P' in RAGAS[raga].s ? 1.5 : 4 / 3;      // Pa string, or Ma when the raga has no Pa
+/* which reference voice: chosen by you, or matched to your Sa */
+const voiceKind = () => 'fmi'.includes(S.gv) ? S.gv : S.sa >= 55 ? 'f' : 'm';
+const voiceReady = () => Promise.race([Sound.setVoice(voiceKind()), new Promise(ok => setTimeout(ok, 5000))]);
+const voiceMenu = id => `<select id="${id}">${[['a', 'gvA'], ['f', 'gvF'], ['m', 'gvM'], ['i', 'gvI']].map(o => `<option value="${o[0]}"${S.gv === o[0] ? ' selected' : ''}>${t(o[1])}</option>`).join('')}</select>`;
 const drone = (on, raga, soft) => Sound.tanpura(on, saHz(), droneFirst(raga), soft ? .3 : .55).catch(() => {});
 
 /* ---------- 5. DRAWING THE GRAPHS ----------
@@ -237,6 +241,7 @@ function openSing(x) {
   $('les-nota').innerHTML = x.rows.map(r => { const w = r.split(' '), hs = hands(lesTala(x)); return '<p>' + w.map((c, i) => `<span class="${w.length === hs.length && hs[i].sep ? 'sep' : ''}">${c === ',' ? '–' : swHTML(token(c).k, token(c).oct)}</span>`).join('') + '</p>'; }).join('');
   $('les-beats').innerHTML = beatsHTML(hands(lesTala(x))); $('les-hand').textContent = '';
   $('les-want').textContent = $('les-got').textContent = '–'; $('les-say').textContent = ''; $('les-count').textContent = '';
+  $('les-gv').innerHTML = voiceMenu('gv-sel'); $('gv-sel').onchange = e => { S.gv = e.target.value; save(); stopLesson(); };
   trail.clear(); syncSing(); stLes.fit(); idleLane();
 }
 function syncSing() {
@@ -245,17 +250,19 @@ function syncSing() {
   document.querySelectorAll('[data-opt]').forEach(b => b.setAttribute('aria-pressed', !!S[b.dataset.opt]));
   const m = job && job.mode; $('les-listen').textContent = m === 'listen' ? t('stop') : t('listen'); $('les-go').innerHTML = m === 'sing' ? t('stop') : ic('mic') + t('sing'); $('les-go').classList.toggle('stop', m === 'sing');
 }
-/* write a lesson out as timed notes. Times are in seconds from the first beat */
-function compile(x) {
-  const raga = RAGAS[lesRaga(x)].s, hs = hands(lesTala(x)), cells = x.rows.join(' ').split(' '), unit = 60 / S.bpm / kalam;
-  let rep = 1; while (rep < kalam && (cells.length * rep / kalam) % hs.length) rep++;       // finish on a full round of the tala
-  const notes = [], cellAt = []; let lo = 99, hi = -99;
+/* write a lesson out as timed notes. Times are in seconds from the first beat.
+   turns = every row comes twice: first the voice sings it (g: 1), then you do */
+function compile(x, turns) {
+  const raga = RAGAS[lesRaga(x)].s, hs = hands(lesTala(x)), cells = (turns ? x.rows.flatMap(w => [w, w]) : x.rows).join(' ').split(' '), unit = 60 / S.bpm / kalam;
+  let rep = 1; while (!turns && rep < kalam && (cells.length * rep / kalam) % hs.length) rep++;       // finish on a full round of the tala
+  const notes = [], cellAt = [], rowOf = []; let lo = 99, hi = -99;
+  if (turns) { let base = 0; x.rows.forEach(w => { const n = w.split(' ').length; for (let g = 1; g >= 0; g--) for (let i = 0; i < n; i++) rowOf.push([g, base + i]); base += n; }); }
   for (let r = 0; r < rep; r++) cells.forEach((c, i) => {
     const at = r * cells.length + i;
-    if (c === ',' && notes.length) { notes[notes.length - 1].e = (at + 1) * unit; } else { const k = token(c), semi = raga[k.k] + 12 * k.oct, y = Sound.just(semi); notes.push({ s: at * unit, e: (at + 1) * unit, k: k.k, oct: k.oct, semi, y, tot: 0, hit: [0, 0, 0], sum: 0, cnt: 0 }); if (y < lo) lo = y; if (y > hi) hi = y; }
-    cellAt.push(i);
+    if (c === ',' && notes.length) { notes[notes.length - 1].e = (at + 1) * unit; } else { const k = token(c), semi = raga[k.k] + 12 * k.oct, y = Sound.just(semi); notes.push({ s: at * unit, e: (at + 1) * unit, k: k.k, oct: k.oct, semi, y, g: turns ? rowOf[i][0] : 0, tot: 0, hit: [0, 0, 0], sum: 0, cnt: 0 }); if (y < lo) lo = y; if (y > hi) hi = y; }
+    cellAt.push(turns ? rowOf[i][1] : i);
   });
-  return { notes, cellAt, unit, hs, beat: 60 / S.bpm, end: cells.length * rep * unit, lo, hi };
+  return { notes, cellAt, turns, unit, hs, beat: 60 / S.bpm, end: cells.length * rep * unit, lo, hi };
 }
 const stLes = new Stage($('les-c'), () => { if (!job) idleLane(); });
 function lane(c, tNow, mode) {                           // one picture of the moving lane
@@ -269,23 +276,27 @@ function lane(c, tNow, mode) {                           // one picture of the m
   for (let i = c.i0; i < c.notes.length; i++) {
     const n = c.notes[i], a = xOf(n.s) + 14, b = Math.max(a + 1, xOf(n.e) - 14), y = st.y(n.y); if (a > st.w + 20) break;
     const on = tNow >= n.s && tNow < n.e, r = n.tot ? n.hit[c.oct || 0] / n.tot : 0;
-    g.strokeStyle = on ? '#e8c478aa' : n.tot && tNow > n.e ? (r > .7 ? '#7fd6a48c' : r > .35 ? '#e8c47859' : '#ff9f8f59') : '#e8c4783d';
+    g.strokeStyle = n.g ? (on ? '#8fb8ffb0' : '#8fb8ff38') : on ? '#e8c478aa' : n.tot && tNow > n.e ? (r > .7 ? '#7fd6a48c' : r > .35 ? '#e8c47859' : '#ff9f8f59') : '#e8c4783d';
     g.beginPath(); g.moveTo(a, y); g.lineTo(b, y); g.stroke();
     g.fillStyle = on ? '#1c1204' : '#f4efe6'; const nm = NAMES[n.k][li()]; g.fillText(nm, (a + b) / 2, y + 1);
     if (n.oct) { g.beginPath(); g.arc((a + b) / 2, y + (n.oct > 0 ? -9 : 9), 1.6, 0, 7); g.fill(); }
   }
   g.fillStyle = '#ffffff66'; g.fillRect(px, 0, 1.5, st.h);
+  if (c.turns && mode === 'sing') { const n = c.notes.find(q => tNow < q.e); if (n) { g.fillStyle = n.g ? '#8fb8ff' : '#e8c478'; g.textAlign = 'right'; g.fillText(t(n.g ? 'hearT' : 'yourT'), st.w - 14, 18); } }
   if (mode === 'sing') trail.draw(st, xOf, tNow - px / pps, [0, 12, -12][c.oct || 0]);
   g.restore();
 }
-function idleLane() { if (les && les.type === 'sing' && !$('v-lesson').hidden) lane(compile(les), 0, ''); }
+function idleLane() { if (les && les.type === 'sing' && !$('v-lesson').hidden) lane(compile(les, false), 0, ''); }
 
 async function playLesson(mode) {
   const was = job && job.mode; stopLesson(); if (was === mode) return;
   const me = job = { mode }; syncSing(); $('les-say').textContent = ''; trail.clear();
   try { if (mode === 'sing') await Sound.micOn(); else { Sound.micOff(); await Sound.start(); } } catch (e) { if (job === me) { job = null; syncSing(); micError(e); } return; }
+  await voiceReady();
   if (job !== me) { if (!job) Sound.micOff(); return; }
-  const c = me.c = compile(les), COUNT = 4;
+  const turns = mode === 'sing' && !!S.turn, c = me.c = compile(les, turns), COUNT = 4;
+  const sings = n => mode === 'listen' || n.g || S.guide, len = n => (n.e - n.s) * .94, name = !les.vowel, vk = n => name ? n.k : 'S';
+  let prep = 0;                                          // notes made ready one by one during the count
   if (S.drone) drone(true, lesRaga(les), mode === 'sing');
   me.t0 = Sound.now() + .35 + COUNT * c.beat; me.b = -COUNT; me.n = 0; me.cell = -1; me.oct = [0, 0, 0]; me.quiet = []; me.gate = .003; me.lo = 0; me.hi = -100; me.voiced = 0; me.began = Date.now(); me.p = []; me.d = [];
   if (mode === 'sing' && Sound.recStart()) me.rec = performance.now();   // not the audio clock: that can still read 0 here
@@ -294,7 +305,8 @@ async function playLesson(mode) {
   me.timer = setInterval(() => {
     const till = Sound.now() + .45, beats = Math.round(c.end / c.beat);
     while (me.b < beats && me.t0 + me.b * c.beat < till) { const i = ((me.b % c.hs.length) + c.hs.length) % c.hs.length; if (me.b < 0 || S.beat) Sound.beat(me.t0 + me.b * c.beat, me.b < 0 ? 1 : c.hs[i].kind); me.b++; }
-    while (me.n < c.notes.length && me.t0 + c.notes[me.n].s < till) { const n = c.notes[me.n++]; if (mode === 'listen' || S.guide) Sound.note(Sound.swaraHz(saHz(), n.semi), me.t0 + n.s, (n.e - n.s) * .96, mode === 'listen' ? .24 : .1); }
+    if (voiceKind() !== 'i') for (let q = 0; q < 2 && prep < c.notes.length; prep++) if (sings(c.notes[prep])) { const n = c.notes[prep]; Sound.sung(vk(n), Sound.swaraHz(saHz(), n.semi), len(n), name); q++; }
+    while (me.n < c.notes.length && me.t0 + c.notes[me.n].s < till) { const n = c.notes[me.n++]; if (sings(n)) Sound.sing(vk(n), Sound.swaraHz(saHz(), n.semi), me.t0 + n.s, len(n), mode === 'listen' || n.g ? .24 : .12, name); }
   }, 60);
   let row = -1; const box = $('les-nota'), spans = [...box.querySelectorAll('span')], rows = [...box.children], tol = les.lv.tol, OCT = [0, 12, -12];
   run(() => {
@@ -304,12 +316,12 @@ async function playLesson(mode) {
       if (r) {
         const at = tv - .05;                             // the microphone hears you a moment late
         if (at < -.1) { me.quiet.push(r.rms); if (me.quiet.length > 8) { const q = me.quiet.slice().sort((a, b) => a - b); me.gate = clamp(q[q.length >> 1] * 2, .0025, .05); } }  // learn the room noise during the count
-        const y = r.hz ? toY(r.hz) : NaN; trail.add(at, y); me.y = y;
+        const y = r.hz ? toY(r.hz) : NaN; trail.add(at, c.cur !== undefined && c.notes[c.cur].g ? NaN : y); me.y = y;
         while (me.rec && (performance.now() - me.rec) / 50 > me.p.length) { me.p.push(y); me.d.push(r.db); }
         if (at >= 0) {
           while (c.cur === undefined || (c.cur < c.notes.length - 1 && at >= c.notes[c.cur].e)) c.cur = c.cur === undefined ? 0 : c.cur + 1;
           const n = c.notes[c.cur], len = n.e - n.s;
-          if (at >= n.s + Math.min(.22, len * .35) && at <= n.e - Math.min(.05, len * .1)) {   // ignore the glide into each swara
+          if (!n.g && at >= n.s + Math.min(.22, len * .35) && at <= n.e - Math.min(.05, len * .1)) {   // ignore the glide into each swara
             n.tot += r.dt;
             if (y === y) {
               me.voiced += r.dt; if (r.db > me.hi) me.hi = r.db; if (r.db < me.lo) me.lo = r.db;
@@ -333,7 +345,8 @@ async function playLesson(mode) {
     }
     if (mode === 'sing' && uiDue()) {
       const say = $('les-say'), n = tv >= 0 && c.notes[c.cur || 0];
-      if (me.y === me.y && me.y !== undefined) {
+      if (n && n.g) { me.g = ''; setText($('les-got'), '–'); say.className = 'say low'; setText(say, t('hearT')); }
+      else if (me.y === me.y && me.y !== undefined) {
         const w = nearest(lesRaga(les), me.y + OCT[c.oct || 0]).sw, id = w.k + w.oct; if (me.g !== id) { me.g = id; $('les-got').innerHTML = swHTML(w.k, w.oct); }
         if (n) { const off = (me.y + OCT[c.oct || 0] - n.y) * 100, s = Math.abs(off) <= tol ? 'in' : off < 0 ? 'low' : 'high'; say.className = 'say ' + s; setText(say, t(s === 'in' ? 'inTune' : s)); }
       } else { me.g = ''; setText($('les-got'), '–'); say.className = 'say'; setText(say, ''); }
@@ -363,7 +376,7 @@ async function results(me) {
 $('les-listen').onclick = () => playLesson('listen'); $('les-go').onclick = () => playLesson('sing');
 $('les-kalam').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { kalam = +b.dataset.k; stopLesson(); syncSing(); idleLane(); } };
 $('les-bpm').oninput = e => { S.bpm = +e.target.value; $('les-bpm-n').textContent = S.bpm + ' ' + t('perMin'); save(); }; $('les-bpm').onchange = () => { stopLesson(); idleLane(); };
-document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => { const k = b.dataset.opt; S[k] = S[k] ? 0 : 1; save(); syncSing(); if (job && k === 'drone') drone(!!S.drone, lesRaga(les), job.mode === 'sing'); });
+document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => { const k = b.dataset.opt; S[k] = S[k] ? 0 : 1; save(); syncSing(); if (k === 'turn') stopLesson(); if (job && k === 'drone') drone(!!S.drone, lesRaga(les), job.mode === 'sing'); });
 
 /* --- 7b. Reading and quiz --- */
 function openTheory(x) {
@@ -386,7 +399,7 @@ function openEar(x) {
   page.onclick = null;
   page.innerHTML = `<div class="glass pad"><p>${t('earP')}</p></div><button class="btn" type="button" id="ear-go">${t('earStart')}</button><div id="ear-box" hidden><p class="mut mid" id="ear-n" aria-live="polite"></p><div class="ops pads" id="ear-ops"></div></div><div id="ear-end"></div>`;
   const semi = w => raga[token(w).k] + 12 * token(w).oct;
-  const play = async () => { try { await Sound.start(); } catch (e) { return toast(t('sorry')); } Sound.hush(); const n = Sound.now() + .08; Sound.note(saHz(), n, .9); Sound.note(Sound.swaraHz(saHz(), semi(cur)), n + 1.05, 1.3); };
+  const play = async () => { try { await Sound.start(); await voiceReady(); } catch (e) { return toast(t('sorry')); } Sound.hush(); const n = Sound.now() + .08; Sound.sing('S', saHz(), n, .9, .24, false); Sound.sing('S', Sound.swaraHz(saHz(), semi(cur)), n + 1.05, 1.3, .24, false); };   // only "aa", so the name does not give it away
   const ask = () => {
     let w; do w = x.set[Math.floor(Math.random() * x.set.length)]; while (w === cur && x.set.length > 1); cur = w; wait = 0;
     setText($('ear-n'), `${t('q')} ${i + 1} / ${N}`); $('ear-ops').innerHTML = x.set.map(s => `<button type="button" data-w="${s}">${swHTML(token(s).k, token(s).oct)}</button>`).join(''); play();
@@ -476,7 +489,7 @@ async function metro(on) {
 const tun = {};
 function renderTuner() {
   setText($('tuner-eye'), t('shruti') + ' ' + saName() + ' · ' + saHz().toFixed(1) + ' Hz'); $('tuner-dial').innerHTML = dialHTML(); syncTuner();
-  $('pads').innerHTML = swaras(S.raga).filter(s => s.oct === 0 || (s.oct === 1 && s.k === 'S')).map(s => `<button type="button" data-s="${s.semi}">${swHTML(s.k, s.oct)}</button>`).join('');
+  $('pads').innerHTML = swaras(S.raga).filter(s => s.oct === 0 || (s.oct === 1 && s.k === 'S')).map(s => `<button type="button" data-s="${s.semi}" data-k="${s.k}">${swHTML(s.k, s.oct)}</button>`).join('');
 }
 function syncTuner() { setText($('tuner-mic'), t(tun.on ? 'stop' : 'start')); $('tuner-mic').classList.toggle('stop', !!tun.on); $('tuner-drone').setAttribute('aria-pressed', !!tun.drone); if (!tun.on) dial($('tuner-dial'), 0, 0, S.raga, true); }
 $('tuner-mic').onclick = async () => {
@@ -486,7 +499,7 @@ $('tuner-mic').onclick = async () => {
 };
 function tunerOff() { if (tun.on) { tun.on = false; halt(); Sound.micOff(); awake(false); syncTuner(); } }
 $('tuner-drone').onclick = () => { tun.drone = !tun.drone; drone(tun.drone, S.raga); syncTuner(); };
-$('pads').onclick = async e => { const b = e.target.closest('[data-s]'); if (!b) return; try { await Sound.start(); Sound.hush(); Sound.note(Sound.swaraHz(saHz(), +b.dataset.s), Sound.now() + .02, 1.5); } catch (x) { toast(t('sorry')); } };
+$('pads').onclick = async e => { const b = e.target.closest('[data-s]'); if (!b) return; try { await Sound.start(); await voiceReady(); Sound.hush(); Sound.sing(b.dataset.k, Sound.swaraHz(saHz(), +b.dataset.s), Sound.now() + .15, 1.5, .24, true); } catch (x) { toast(t('sorry')); } };
 
 /* ---------- 10. BREATHING ---------- [phase, seconds, circle size] */
 const BREATHS = [
@@ -579,11 +592,12 @@ dlg.addEventListener('close', () => { const f = onEnd; onEnd = null; $('sheet-in
 function settings() {
   leave(); const sas = []; for (let m = 43; m <= 62; m++) sas.push(`<option value="${m}"${m === S.sa ? ' selected' : ''}>${saName(m)} · ${Sound.midiHz(m).toFixed(0)} Hz</option>`);
   sheet(t('settings'), `<div class="fld"><span>${t('lang')}</span><div class="seg" role="group"><button type="button" data-a="en" aria-pressed="${!li()}">English</button><button type="button" data-a="te" aria-pressed="${!!li()}" lang="te">తెలుగు</button></div></div>
-    <label class="fld"><span>${t('mySa')}</span><select id="set-sa">${sas.join('')}</select></label><button class="btn line" type="button" data-a="range">${t('rangeGo')}</button>
+    <label class="fld"><span>${t('mySa')}</span><select id="set-sa">${sas.join('')}</select></label><button class="btn line" type="button" data-a="range">${t('rangeGo')}</button><label class="fld"><span>${t('gv')}</span>${voiceMenu('set-gv')}</label>
     <div class="chips"><button class="chip" type="button" data-a="open" aria-pressed="${!!S.open}">${t('openAll')}</button><button class="chip" type="button" data-a="reset">${t('reset')}</button></div><p class="note">${t('priv')}</p>`,
     { en: () => setLang('en'), te: () => setLang('te'), range: rangeTest, open: b => { S.open = S.open ? 0 : 1; save(); b.setAttribute('aria-pressed', !!S.open); },
       reset: b => { if (!b.dataset.sure) { b.dataset.sure = 1; return setText(b, t('resetQ')); } const k = { lang: S.lang, sa: S.sa }; S = Object.assign(fresh(), k); flush(); closeSheet(); } }, route);
-  $('set-sa').onchange = async e => { S.sa = +e.target.value; save(); try { await Sound.start(); Sound.hush(); Sound.note(saHz(), Sound.now() + .02, 1.2); } catch (x) {} };
+  $('set-sa').onchange = async e => { S.sa = +e.target.value; save(); try { await Sound.start(); await voiceReady(); Sound.hush(); Sound.sing('S', saHz(), Sound.now() + .15, 1.2, .24, true); } catch (x) {} };
+  $('set-gv').onchange = e => { S.gv = e.target.value; save(); $('set-sa').onchange({ target: $('set-sa') }); };
 }
 function setLang(l) { if (S.lang === l) return; S.lang = l; save(); words(); if (dlg.open) settings(); else route(); }
 
