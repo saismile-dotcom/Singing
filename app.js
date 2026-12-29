@@ -13,6 +13,8 @@
 'use strict';
 (() => {
 
+const VERSION = 5;                                       // shown in Settings, so you can see that an update has arrived
+
 /* ---------- 1. WORDS ---------- [English, Telugu] */
 const W = {
   skip: ['Skip to content', 'విషయానికి వెళ్లండి'], learn: ['Learn', 'నేర్చుకో'], live: ['Live', 'లైవ్'], tuner: ['Tuner', 'ట్యూనర్'], breathe: ['Breathe', 'శ్వాస'], me: ['Me', 'నేను'],
@@ -38,7 +40,9 @@ const W = {
   noMic: ['The microphone is blocked. Allow it in your browser settings for this site, then try again.', 'మైక్ నిరోధించబడింది. బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్‌కు అనుమతించి మళ్లీ ప్రయత్నించండి.'], noMicDev: ['No microphone was found.', 'మైక్ కనిపించలేదు.'], insecure: ['The microphone needs a secure https link.', 'మైక్‌కు సురక్షితమైన https లింక్ అవసరం.'], noRec: ['This browser cannot record.', 'ఈ బ్రౌజర్ రికార్డు చేయలేదు.'],
   quiz: ['Quiz', 'క్విజ్'], check: ['Your result', 'మీ ఫలితం'], play: ['Play again', 'మళ్లీ వినిపించు'], earStart: ['Start listening', 'వినడం మొదలు'], earP: ['You will hear Sa, then one more swara. Which one is it?', 'ముందు స, తర్వాత మరో స్వరం వినిపిస్తుంది. అది ఏది?'], q: ['Question', 'ప్రశ్న'],
   practice: ['My practice', 'నా సాధన'], streak: ['days in a row', 'వరుస రోజులు'], day1: ['day in a row', 'వరుస రోజు'], accuracy: ['Pitch accuracy', 'శ్రుతి ఖచ్చితత్వం'], stars: ['Stars', 'నక్షత్రాలు'], mins: ['Minutes', 'నిమిషాలు'], week: ['This week', 'ఈ వారం'], weeks: ['Last 8 weeks', 'గత 8 వారాలు'], weeksP: ['Your average accuracy each week appears here after you sing a scored lesson.', 'స్కోరు ఉన్న పాఠం పాడాక మీ వారపు సగటు ఇక్కడ కనిపిస్తుంది.'],
-  range: ['Voice range', 'గొంతు పరిధి'], rangeP: ['Find your lowest and highest comfortable notes, and the Sa that suits you.', 'మీకు సౌకర్యమైన కింది, పై స్వరాలను, మీకు సరిపోయే స ను కనుగొనండి.'], rangeGo: ['Find my range', 'నా పరిధి కనుగొను'], rLow: ['Hum down to your lowest comfortable note and hold it.', 'సౌకర్యంగా పాడగల కింది స్వరానికి వెళ్లి నిలపండి.'], rHigh: ['Now go up to your highest comfortable note and hold it. Do not strain.', 'ఇప్పుడు సౌకర్యంగా పాడగల పై స్వరానికి వెళ్లి నిలపండి. బలవంతం చేయకండి.'], use: ['Use this note', 'ఈ స్వరం వాడు'], rDone: ['Your range is', 'మీ పరిధి'], rSa: ['A good Sa for you is', 'మీకు సరిపోయే స'], apply: ['Use this Sa', 'ఈ స వాడు'], octaves: ['octaves', 'స్థాయిలు'],
+  range: ['Voice range', 'గొంతు పరిధి'], rangeP: ['Find your lowest and highest comfortable notes, and the Sa that suits you.', 'మీకు సౌకర్యమైన కింది, పై స్వరాలను, మీకు సరిపోయే స ను కనుగొనండి.'], rangeGo: ['Find my range', 'నా పరిధి కనుగొను'], rLow: ['Sing "aa" and slide down to your lowest comfortable note. Hold it for a second.', '"ఆ" అంటూ సౌకర్యంగా పాడగల కింది స్వరానికి దిగి, ఒక సెకను నిలపండి.'], rHigh: ['Now slide up to your highest comfortable note and hold it for a second. Do not strain.', 'ఇప్పుడు సౌకర్యంగా పాడగల పై స్వరానికి వెళ్లి ఒక సెకను నిలపండి. బలవంతం చేయకండి.'],
+  rNow: ['Now', 'ఇప్పుడు'], rBot: ['Lowest', 'కింది స్వరం'], rTop: ['Highest', 'పై స్వరం'], rNext: ['Done, next', 'అయింది, తర్వాత'], rWait: ['Starting the microphone. Tap Allow if asked.', 'మైక్ మొదలవుతోంది. అడిగితే అనుమతించండి.'], rHold: ['Hold one note steady', 'ఒక స్వరాన్ని స్థిరంగా నిలపండి'], rMore: ['Got it. Go further if it is comfortable, or tap the button.', 'వచ్చింది. సౌకర్యంగా ఉంటే ఇంకా వెళ్లండి, లేదా బటన్ నొక్కండి.'],
+  rQuiet: ['I cannot hear a note. Sing a little louder and closer to the phone.', 'స్వరం వినిపించడం లేదు. కొంచెం గట్టిగా, ఫోన్‌కు దగ్గరగా పాడండి.'], rDead: ['The microphone is giving no sound at all. Close other apps that use it, then open this page again.', 'మైక్ నుంచి అసలు ధ్వని రావడం లేదు. మైక్ వాడే ఇతర యాప్‌లు మూసి, పేజీని మళ్లీ తెరవండి.'], rSmall: ['That is very close to your lowest note. Try sliding higher.', 'అది మీ కింది స్వరానికి చాలా దగ్గరగా ఉంది. ఇంకా పైకి వెళ్లి చూడండి.'], version: ['Version', 'వెర్షన్'], rDone: ['Your range is', 'మీ పరిధి'], rSa: ['A good Sa for you is', 'మీకు సరిపోయే స'], apply: ['Use this Sa', 'ఈ స వాడు'], octaves: ['octaves', 'స్థాయిలు'],
   recs: ['Recordings', 'రికార్డింగ్‌లు'], recsP: ['Nothing yet. Tap Record on the Live screen, or save a take after a lesson.', 'ఇంకా ఏమీ లేవు. లైవ్‌లో రికార్డు నొక్కండి, లేదా పాఠం తర్వాత సేవ్ చేయండి.'], del: ['Delete', 'తొలగించు'], delQ: ['Tap again to delete', 'తొలగించడానికి మళ్లీ నొక్కండి'], down: ['Download', 'డౌన్‌లోడ్'], pitchLoud: ['Top: your pitch. Bottom: loudness. Tap to jump.', 'పైన: శ్రుతి. కింద: ధ్వని స్థాయి. నొక్కి ముందుకు వెళ్లండి.'],
   lang: ['Language', 'భాష'], mySa: ['My Sa (shruti)', 'నా స (శ్రుతి)'], openAll: ['Open all lessons', 'అన్ని పాఠాలు తెరువు'], reset: ['Erase my progress', 'నా ప్రగతిని తుడిచివేయి'], resetQ: ['Tap again to erase everything except recordings', 'రికార్డింగ్‌లు తప్ప అన్నీ తుడిచివేయడానికి మళ్లీ నొక్కండి'], priv: ['Your voice, recordings and progress stay on this device. Nothing is uploaded.', 'మీ గొంతు, రికార్డింగ్‌లు, ప్రగతి ఈ పరికరంలోనే ఉంటాయి. ఏదీ అప్‌లోడ్ కాదు.'],
   steps: ['How to practise', 'ఎలా సాధన చేయాలి'], roomP: ['There is no score here. Record at least 20 seconds to complete it.', 'ఇక్కడ స్కోరు ఉండదు. పూర్తి చేయడానికి కనీసం 20 సెకన్లు రికార్డు చేయండి.'], done: ['Completed', 'పూర్తయింది'], female: ['higher voices often use 4 to 6', 'పై గొంతులకు తరచుగా 4 నుంచి 6'], sorry: ['Something went wrong with the sound. Please try again.', 'ధ్వనిలో సమస్య వచ్చింది. మళ్లీ ప్రయత్నించండి.']
@@ -70,7 +74,8 @@ const today = () => { const k = dkey(); return S.days[k] || (S.days[k] = { s: 0,
 const dbTxt = v => v <= -99 ? '–' : '−' + Math.abs(v).toFixed(1) + ' dB';
 const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 let toastT = 0;
-function toast(s) { const e = $('toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 3600); }
+function toast(s) { const e = $('toast'), d = $('sheet'); (d.open ? d : document.body).appendChild(e);      // a pop-up covers the page, so show the message on top of it
+  e.textContent = s; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 3600); }
 function micError(e) {
   Sound.micOff();
   const k = e && e.message === 'insecure' ? 'insecure' : e && e.name === 'NotFoundError' ? 'noMicDev' : e && /NotAllowed|Security/.test(e.name) ? 'noMic' : 'sorry';
@@ -593,7 +598,7 @@ function settings() {
   leave(); const sas = []; for (let m = 43; m <= 62; m++) sas.push(`<option value="${m}"${m === S.sa ? ' selected' : ''}>${saName(m)} · ${Sound.midiHz(m).toFixed(0)} Hz</option>`);
   sheet(t('settings'), `<div class="fld"><span>${t('lang')}</span><div class="seg" role="group"><button type="button" data-a="en" aria-pressed="${!li()}">English</button><button type="button" data-a="te" aria-pressed="${!!li()}" lang="te">తెలుగు</button></div></div>
     <label class="fld"><span>${t('mySa')}</span><select id="set-sa">${sas.join('')}</select></label><button class="btn line" type="button" data-a="range">${t('rangeGo')}</button><label class="fld"><span>${t('gv')}</span>${voiceMenu('set-gv')}</label>
-    <div class="chips"><button class="chip" type="button" data-a="open" aria-pressed="${!!S.open}">${t('openAll')}</button><button class="chip" type="button" data-a="reset">${t('reset')}</button></div><p class="note">${t('priv')}</p>`,
+    <div class="chips"><button class="chip" type="button" data-a="open" aria-pressed="${!!S.open}">${t('openAll')}</button><button class="chip" type="button" data-a="reset">${t('reset')}</button></div><p class="note">${t('priv')} ${t('version')} ${VERSION}</p>`,
     { en: () => setLang('en'), te: () => setLang('te'), range: rangeTest, open: b => { S.open = S.open ? 0 : 1; save(); b.setAttribute('aria-pressed', !!S.open); },
       reset: b => { if (!b.dataset.sure) { b.dataset.sure = 1; return setText(b, t('resetQ')); } const k = { lang: S.lang, sa: S.sa }; S = Object.assign(fresh(), k); flush(); closeSheet(); } }, route);
   $('set-sa').onchange = async e => { S.sa = +e.target.value; save(); try { await Sound.start(); await voiceReady(); Sound.hush(); Sound.sing('S', saHz(), Sound.now() + .15, 1.2, .24, true); } catch (x) {} };
@@ -601,19 +606,45 @@ function settings() {
 }
 function setLang(l) { if (S.lang === l) return; S.lang = l; save(); words(); if (dlg.open) settings(); else route(); }
 
-/* find the lowest and highest comfortable notes, then suggest a Sa */
+/* Find the lowest and highest comfortable notes, then suggest a Sa.
+   You just slide around: every note held for about half a second counts, and
+   the lowest (or highest) one so far is kept. */
+let ranging = false;
 async function rangeTest() {
-  leave(); try { await Sound.micOn(); } catch (e) { return micError(e); }
-  let step2 = false, low = 0, m = 0; const buf = [];
-  const end = () => { halt(); Sound.micOff(); awake(false); if (!$('v-me').hidden) renderMe(); else route(); };
-  const page = () => { m = 0; buf.length = 0; sheet(t('range'), `<p>${t(step2 ? 'rHigh' : 'rLow')}</p><p class="big mid" id="rg">–</p><button class="btn" type="button" data-a="use" disabled>${t('use')}</button>`, { use: () => { if (!step2) { low = m; step2 = true; page(); } else show(low, m); } }, end); };
-  const show = (a, b) => {
-    halt(); Sound.micOff(); if (b < a) [a, b] = [b, a]; S.range = [a, b]; S.rlog.push([dkey(), a, b]); S.rlog = S.rlog.slice(-20); save();
-    const sa = clamp(Math.round(a + 5 + (b - a - 22) / 2), 43, 62);
-    sheet(t('range'), `<p class="mut">${t('rDone')}</p><p class="big">${noteName(a)} – ${noteName(b)}</p><p class="mut">${((b - a) / 12).toFixed(1)} ${t('octaves')}</p><p class="mut">${t('rSa')}</p><p class="big gold">${saName(sa)}</p><button class="btn" type="button" data-a="ok">${t('apply')}</button>`, { ok: () => { S.sa = sa; save(); closeSheet(); } }, end);
+  leave();
+  let step2 = false, low = null, best = null, sum = 0, got = 0, last = performance.now(), buf = [];
+  const end = () => { if (ranging) { ranging = false; halt(); Sound.micOff(); awake(false); } if (!$('v-me').hidden) renderMe(); else route(); };
+  const nm = m => m === null ? '–' : noteName(Math.round(m));
+  const page = () => {
+    best = null; buf = []; last = performance.now();
+    sheet(t('range'), `<p class="eye">${step2 ? 2 : 1} / 2</p><p>${t(step2 ? 'rHigh' : 'rLow')}</p>
+      <div class="two mid"><div class="glass pad"><p class="mut">${t('rNow')}</p><p class="big" id="rg">–</p></div><div class="glass pad"><p class="mut">${t(step2 ? 'rTop' : 'rBot')}</p><p class="big gold" id="rg-b">–</p></div></div>
+      <p class="bar" aria-hidden="true"><i id="rg-v"></i></p><p class="note mid" id="rg-s" role="status">${t('rWait')}</p>
+      <button class="btn" type="button" data-a="use" disabled>${t('rNext')}</button>`,
+      { use: () => { if (best === null) return; if (!step2) { low = best; step2 = true; page(); } else if (best - low < 4) { toast(t('rSmall')); best = null; buf = []; setText($('rg-b'), '–'); $('sheet-in').querySelector('[data-a=use]').disabled = true; } else show(Math.round(low), Math.round(best)); } }, end);
   };
-  awake(true); page();
-  run(() => { const r = poll(.004); if (!r || !$('rg')) return; if (r.hz) { buf.push(69 + 12 * Math.log2(r.hz / 440)); if (buf.length > 24) buf.shift(); } if (buf.length > 18 && uiDue()) { const q = buf.slice().sort((a, b) => a - b), mid = q[q.length >> 1]; if (q[q.length - 4] - q[3] < 1) { m = Math.round(mid); setText($('rg'), noteName(m)); $('sheet-in').querySelector('[data-a=use]').disabled = false; } } });
+  const show = (a, b) => {
+    ranging = false; halt(); Sound.micOff(); awake(false); S.range = [a, b]; S.rlog.push([dkey(), a, b]); S.rlog = S.rlog.slice(-20); save();
+    const sa = clamp(Math.round(a + 5 + (b - a - 22) / 2), 43, 62);
+    sheet(t('range'), `<p class="mut">${t('rDone')}</p><p class="big">${noteName(a)} – ${noteName(b)}</p><p class="mut">${((b - a) / 12).toFixed(1)} ${t('octaves')}</p><p class="mut">${t('rSa')}</p><p class="big gold">${saName(sa)}</p><div class="acts even"><button class="btn line" type="button" data-a="again">${t('again')}</button><button class="btn" type="button" data-a="ok">${t('apply')}</button></div>`, { again: () => { onEnd = null; rangeTest(); }, ok: () => { S.sa = sa; save(); closeSheet(); } }, end);
+  };
+  page();                                                // show something at once, then ask for the microphone
+  try { await Sound.micOn(); } catch (e) { micError(e); setText($('rg-s') || {}, $('toast').textContent); return; }
+  if (!$('rg')) { Sound.micOff(); return; }              // closed while the browser was asking
+  ranging = true; awake(true); last = performance.now(); setText($('rg-s'), t('quiet'));
+  run(() => {
+    const q = poll(.002), n = performance.now(); if (!q || !$('rg')) return;
+    if (q.hz) { last = n; buf.push([n, 69 + 12 * Math.log2(q.hz / 440)]); }
+    while (buf.length && n - buf[0][0] > 600) buf.shift();
+    if (buf.length > 11 && n - buf[0][0] > 420) {        // held long enough: is it one steady note?
+      const v = buf.map(b => b[1]).sort((a, b) => a - b), k = v.length >> 3, mid = v[v.length >> 1];
+      if (v[v.length - 1 - k] - v[k] < 1.5 && (best === null || (step2 ? mid > best : mid < best))) { best = mid; setText($('rg-b'), nm(best)); $('sheet-in').querySelector('[data-a=use]').disabled = false; }
+    }
+    if (uiDue()) {
+      $('rg-v').style.transform = `scaleX(${clamp((q.db + 65) / 60, 0, 1).toFixed(3)})`; setText($('rg'), q.hz ? nm(buf[buf.length - 1][1]) : '–');
+      setText($('rg-s'), n - last < 3500 ? t(best === null ? 'rHold' : 'rMore') : t(q.db < -90 ? 'rDead' : 'rQuiet'));
+    }
+  });
 }
 
 /* ---------- 13. MOVING BETWEEN SCREENS ---------- */
@@ -636,7 +667,7 @@ function route() {
   if (v === 'learn') renderLearn(); else if (v === 'live') { live.trail.clear(); renderLive(x); } else if (v === 'tuner') renderTuner(); else if (v === 'breathe') renderBreathe(); else if (v === 'me') renderMe();
 }
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (live.rec) liveSave().then(leave); else leave(); flush(); if (!$('v-live').hidden) syncLive(); if (!$('v-tuner').hidden) syncTuner(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (ranging) closeSheet(); if (live.rec) liveSave().then(leave); else leave(); flush(); if (!$('v-live').hidden) syncLive(); if (!$('v-tuner').hidden) syncTuner(); } });
 $('open-set').onclick = settings; $('lang').onclick = () => setLang(li() ? 'en' : 'te');
 
 /* ---------- 14. STARTING UP ---------- */
