@@ -27,12 +27,18 @@ const Sound = (() => {
       out.connect(comp); comp.connect(ctx.destination);
     }
     session();
-    if (ctx.state !== 'running') await ctx.resume();
+    await wake();
     return ctx;
   }
-  /* On newer iPhones this lets the guide notes play even in silent mode */
+  /* Ask the sound to run, but never wait for ever: Safari sometimes does not
+     answer after a phone call or when another app was playing. */
+  const wake = () => ctx.state === 'running' ? null : Promise.race([ctx.resume().catch(() => {}), new Promise(ok => setTimeout(ok, 700))]);
+  /* Safari has a sound mode. 'playback' lets the guide notes play even in
+     silent mode, but Safari REFUSES the microphone while it is set, so the mode
+     must be 'play-and-record' BEFORE we ask for the microphone. */
+  let wantMic = false;
   function session() {
-    try { if (navigator.audioSession) navigator.audioSession.type = mic ? 'play-and-record' : 'playback'; } catch (e) {}
+    try { if (navigator.audioSession) navigator.audioSession.type = mic || wantMic ? 'play-and-record' : 'playback'; } catch (e) {}
   }
   const now = () => ctx ? ctx.currentTime : 0;
 
@@ -81,25 +87,31 @@ const Sound = (() => {
   /* ---------- 3. MICROPHONE ----------
      The phone's "voice call" clean-up is switched off because it bends
      and cuts sung notes. Sound is never sent anywhere.                  */
-  let mic = null, an = null, src = null, data = null, h1 = 0, h2 = 0;
+  let mic = null, an = null, src = null, data = null, h1 = 0, h2 = 0, zeros = 0;
   async function micOn() {
+    wantMic = true;
+    try { await openMic(); } finally { wantMic = false; if (!mic) session(); }
+  }
+  async function openMic() {
     await start();
     if (mic && mic.getAudioTracks()[0].readyState === 'live') return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('insecure');
     mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-    session();
-    if (ctx.state !== 'running') await ctx.resume();
+    await wake();
     src = ctx.createMediaStreamSource(mic);
     an = ctx.createAnalyser();
     an.fftSize = Math.pow(2, Math.round(Math.log2(ctx.sampleRate * .043)));   // about 43 ms of sound
     an.smoothingTimeConstant = 0;
-    src.connect(an);
-    data = new Float32Array(an.fftSize); h1 = h2 = 0;
+    /* Safari only runs sound parts that lead to the speaker, so the microphone
+       is joined to it at zero volume: it runs, but you never hear yourself. */
+    const mute = ctx.createGain(); mute.gain.value = 0;
+    src.connect(an); an.connect(mute); mute.connect(ctx.destination);
+    data = new Float32Array(an.fftSize); h1 = h2 = 0; zeros = 0;
   }
   function micOff() {
     if (!mic) return;
     mic.getTracks().forEach(t => t.stop());              // also turns off the phone's mic light
-    try { src.disconnect(); } catch (e) {}
+    try { src.disconnect(); an.disconnect(); } catch (e) {}
     mic = an = src = null; session();
   }
   /* One reading: hz (0 = no note), rms (loudness), db and peak in decibels.
@@ -111,6 +123,8 @@ const Sound = (() => {
     an.getFloatTimeDomainData(data);
     let s = 0, p = 0;
     for (let i = 0; i < data.length; i++) { const v = data[i]; s += v * v; const a = v < 0 ? -v : v; if (a > p) p = a; }
+    /* complete silence (not even room noise) means Safari paused the sound: wake it */
+    if (p > 0) zeros = 0; else if (++zeros % 40 === 0) wake();
     const rms = Math.sqrt(s / data.length);
     let hz = rms > gate ? detect(data, ctx.sampleRate) : 0;
     /* middle value of the last three readings removes single wrong jumps */

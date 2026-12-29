@@ -73,7 +73,8 @@ let toastT = 0;
 function toast(s) { const e = $('toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 3600); }
 function micError(e) {
   Sound.micOff();
-  toast(t(e && e.message === 'insecure' ? 'insecure' : e && e.name === 'NotFoundError' ? 'noMicDev' : e && /NotAllowed|Security/.test(e.name) ? 'noMic' : 'sorry'));
+  const k = e && e.message === 'insecure' ? 'insecure' : e && e.name === 'NotFoundError' ? 'noMicDev' : e && /NotAllowed|Security/.test(e.name) ? 'noMic' : 'sorry';
+  toast(t(k) + (k === 'sorry' && e && e.name ? ` (${e.name})` : ''));            // the name in brackets helps to find the cause
 }
 let lock = null;                                         // keeps the screen awake, and hides the menu, while singing
 const awake = async on => { document.body.classList.toggle('busy', on); try { if (on) lock = lock || await navigator.wakeLock.request('screen'); else if (lock) { lock.release(); lock = null; } } catch (e) {} };
@@ -286,7 +287,7 @@ async function playLesson(mode) {
   if (job !== me) { if (!job) Sound.micOff(); return; }
   const c = me.c = compile(les), COUNT = 4;
   if (S.drone) drone(true, lesRaga(les), mode === 'sing');
-  me.t0 = Sound.now() + .35 + COUNT * c.beat; me.b = -COUNT; me.n = 0; me.cell = -1; me.oct = [0, 0, 0]; me.quiet = []; me.gate = .006; me.lo = 0; me.hi = -100; me.voiced = 0; me.began = Date.now(); me.p = []; me.d = [];
+  me.t0 = Sound.now() + .35 + COUNT * c.beat; me.b = -COUNT; me.n = 0; me.cell = -1; me.oct = [0, 0, 0]; me.quiet = []; me.gate = .003; me.lo = 0; me.hi = -100; me.voiced = 0; me.began = Date.now(); me.p = []; me.d = [];
   if (mode === 'sing' && Sound.recStart()) me.rec = performance.now();   // not the audio clock: that can still read 0 here
   awake(true); const box0 = $('les-c').getBoundingClientRect(); if (box0.top < 70 || box0.bottom > innerHeight - 70) scrollTo(0, scrollY + $('les-beats').getBoundingClientRect().top - 84);
   /* sounds are lined up a little ahead, so a busy phone never misses a beat */
@@ -302,7 +303,7 @@ async function playLesson(mode) {
       const r = poll(me.gate);
       if (r) {
         const at = tv - .05;                             // the microphone hears you a moment late
-        if (at < -.1) { me.quiet.push(r.rms); if (me.quiet.length > 8) { const q = me.quiet.slice().sort((a, b) => a - b); me.gate = clamp(q[q.length >> 1] * 2, .005, .05); } }  // learn the room noise during the count
+        if (at < -.1) { me.quiet.push(r.rms); if (me.quiet.length > 8) { const q = me.quiet.slice().sort((a, b) => a - b); me.gate = clamp(q[q.length >> 1] * 2, .0025, .05); } }  // learn the room noise during the count
         const y = r.hz ? toY(r.hz) : NaN; trail.add(at, y); me.y = y;
         while (me.rec && (performance.now() - me.rec) / 50 > me.p.length) { me.p.push(y); me.d.push(r.db); }
         if (at >= 0) {
@@ -431,7 +432,7 @@ async function liveOn() {
   if ($('v-live').hidden) { Sound.micOff(); return false; }
   live.on = true; live.paused = false; live.pk = -100; live.began = Date.now(); live.trail.clear(); live.t0 = performance.now(); awake(true); syncLive();
   run(() => {
-    const at = (performance.now() - live.t0) / 1000, r = poll(.006);
+    const at = (performance.now() - live.t0) / 1000, r = poll(.003);
     if (r) {
       const y = r.hz ? toY(r.hz) : NaN; if (!live.paused) live.trail.add(at, y); live.y = y; if (r.peak > live.pk) live.pk = r.peak;
       if (live.rec) { while ((performance.now() - live.rec) / 50 > live.p.length) { live.p.push(y); live.d.push(r.db); } if (live.p.length > 12000) liveSave(); }
@@ -481,7 +482,7 @@ function syncTuner() { setText($('tuner-mic'), t(tun.on ? 'stop' : 'start')); $(
 $('tuner-mic').onclick = async () => {
   if (tun.on) return tunerOff(); try { await Sound.micOn(); } catch (e) { return micError(e); }
   if ($('v-tuner').hidden) return Sound.micOff();
-  tun.on = true; awake(true); syncTuner(); run(() => { const r = poll(.006); if (r && uiDue()) dial($('tuner-dial'), r.hz ? toY(r.hz) : 0, r.hz, S.raga); });
+  tun.on = true; awake(true); syncTuner(); run(() => { const r = poll(.003); if (r && uiDue()) dial($('tuner-dial'), r.hz ? toY(r.hz) : 0, r.hz, S.raga); });
 };
 function tunerOff() { if (tun.on) { tun.on = false; halt(); Sound.micOff(); awake(false); syncTuner(); } }
 $('tuner-drone').onclick = () => { tun.drone = !tun.drone; drone(tun.drone, S.raga); syncTuner(); };
@@ -515,7 +516,7 @@ $('breaths').onclick = e => { const b = e.target.closest('[data-b]'); if (b) { l
 async function longGo() {
   if (longest.on) return longStop(); lungStop(); try { await Sound.micOn(); } catch (e) { return micError(e); } if ($('v-breathe').hidden) return Sound.micOff();
   longest.on = true; longest.last = 0; renderBreathe(); let v = [], t0 = 0, gap = 0;
-  run(() => { const r = poll(.008); if (!r) return; const y = r.hz ? toY(r.hz) : NaN, n = performance.now(), mean = v.length ? v.reduce((a, b) => a + b, 0) / v.length : y;
+  run(() => { const r = poll(.004); if (!r) return; const y = r.hz ? toY(r.hz) : NaN, n = performance.now(), mean = v.length ? v.reduce((a, b) => a + b, 0) / v.length : y;
     if (y === y && Math.abs(y - mean) < 1.2) { if (!v.length) t0 = n; v.push(y); if (v.length > 2400) v.shift(); gap = n; const s = (n - t0) / 1000; if (uiDue()) setText($('long-n'), s.toFixed(1) + ' ' + t('sec')); longest.tmp = s; }
     else if (v.length && n - gap > 350) { if (longest.tmp >= 2) { const sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) * (b - mean), 0) / v.length) * 100; longest.last = longest.tmp; longest.st = Math.round(clamp(100 - sd * 1.2, 0, 100)); S.long = Math.max(S.long, longest.last); save(); longStop(); } else v = []; } });
 }
@@ -598,7 +599,7 @@ async function rangeTest() {
     sheet(t('range'), `<p class="mut">${t('rDone')}</p><p class="big">${noteName(a)} – ${noteName(b)}</p><p class="mut">${((b - a) / 12).toFixed(1)} ${t('octaves')}</p><p class="mut">${t('rSa')}</p><p class="big gold">${saName(sa)}</p><button class="btn" type="button" data-a="ok">${t('apply')}</button>`, { ok: () => { S.sa = sa; save(); closeSheet(); } }, end);
   };
   awake(true); page();
-  run(() => { const r = poll(.008); if (!r || !$('rg')) return; if (r.hz) { buf.push(69 + 12 * Math.log2(r.hz / 440)); if (buf.length > 24) buf.shift(); } if (buf.length > 18 && uiDue()) { const q = buf.slice().sort((a, b) => a - b), mid = q[q.length >> 1]; if (q[q.length - 4] - q[3] < 1) { m = Math.round(mid); setText($('rg'), noteName(m)); $('sheet-in').querySelector('[data-a=use]').disabled = false; } } });
+  run(() => { const r = poll(.004); if (!r || !$('rg')) return; if (r.hz) { buf.push(69 + 12 * Math.log2(r.hz / 440)); if (buf.length > 24) buf.shift(); } if (buf.length > 18 && uiDue()) { const q = buf.slice().sort((a, b) => a - b), mid = q[q.length >> 1]; if (q[q.length - 4] - q[3] < 1) { m = Math.round(mid); setText($('rg'), noteName(m)); $('sheet-in').querySelector('[data-a=use]').disabled = false; } } });
 }
 
 /* ---------- 13. MOVING BETWEEN SCREENS ---------- */
@@ -627,5 +628,9 @@ $('open-set').onclick = settings; $('lang').onclick = () => setLang(li() ? 'en' 
 /* ---------- 14. STARTING UP ---------- */
 words(); route();
 /* keep a copy on the device so the app opens instantly, even offline */
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => {
+  /* when a new version arrives, show it straight away (unless you are singing) */
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!document.body.classList.contains('busy')) location.reload(); });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+});
 })();
